@@ -1,1 +1,1583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pragya Enterprises – Bangles & Garments | Kasaya, Kushinagar</title>
+  <meta name="description" content="Praja Enterprises – Sabhi Prakar Ke Shringar Saman Uchit Mulya Par. Cosmetics, Bangles, Handbags, Garments, Bridal Collection at Kasaya Chauk, Kushinagar." />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Poppins:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root {
+      --crimson: #C41E3A;
+      --deep-rose: #9B1B30;
+      --blush: #FFE4EC;
+      --light-blush: #FFF5F8;
+      --gold: #D4AF37;
+      --gold-light: #F0D060;
+      --gold-dark: #A8890C;
+      --white: #FFFFFF;
+      --charcoal: #1A1A2E;
+      --text-dark: #2D1B24;
+      --text-mid: #5C3D4A;
+      --text-light: #9A7285;
+      --border: #F0C8D8;
+      --shadow: rgba(196, 30, 58, 0.15);
+      --shadow-gold: rgba(212, 175, 55, 0.25);
+    }
 
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--white);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--blush); }
+    ::-webkit-scrollbar-thumb { background: var(--crimson); border-radius: 3px; }
+
+    /* ── TOPBAR ── */
+    .topbar {
+      background: var(--charcoal);
+      color: #ddd;
+      font-size: 12px;
+      padding: 7px 0;
+      text-align: center;
+      letter-spacing: 0.5px;
+    }
+    .topbar a { color: var(--gold); text-decoration: none; }
+    .topbar span { margin: 0 10px; }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--border);
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 70px;
+      box-shadow: 0 4px 20px var(--shadow);
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .logo-icon {
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, var(--crimson), var(--gold));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; color: white; flex-shrink: 0;
+    }
+    .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+    .logo-text .name { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; color: var(--crimson); }
+    .logo-text .sub { font-size: 9px; color: var(--gold-dark); letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; }
+
+    .nav-links { display: flex; gap: 28px; list-style: none; align-items: center; }
+    .nav-links a {
+      text-decoration: none; color: var(--text-dark); font-size: 13px; font-weight: 500;
+      position: relative; padding-bottom: 3px; transition: color .3s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 2px; background: var(--crimson); transition: width .3s;
+    }
+    .nav-links a:hover { color: var(--crimson); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .nav-btn {
+      background: none; border: none; cursor: pointer;
+      color: var(--text-dark); font-size: 18px; position: relative;
+      padding: 6px; transition: color .3s; line-height: 1;
+    }
+    .nav-btn:hover { color: var(--crimson); }
+    .badge {
+      position: absolute; top: -2px; right: -4px;
+      background: var(--crimson); color: white;
+      font-size: 9px; width: 16px; height: 16px;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-weight: 700;
+    }
+    .nav-cta {
+      background: linear-gradient(135deg, var(--crimson), #a0162c);
+      color: white; border: none; padding: 9px 20px;
+      border-radius: 24px; font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: transform .2s, box-shadow .2s; letter-spacing: 0.3px;
+    }
+    .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 20px var(--shadow); }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--text-dark); border-radius: 2px; transition: .3s; }
+
+    /* ── SEARCH BAR ── */
+    .search-overlay {
+      position: fixed; inset: 0; background: rgba(26,26,46,0.8);
+      backdrop-filter: blur(8px); z-index: 2000;
+      display: flex; align-items: flex-start; justify-content: center;
+      padding-top: 100px;
+      opacity: 0; pointer-events: none; transition: opacity .3s;
+    }
+    .search-overlay.active { opacity: 1; pointer-events: all; }
+    .search-box {
+      background: white; border-radius: 16px; padding: 24px 28px;
+      width: 90%; max-width: 580px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+      transform: translateY(-20px); transition: transform .3s;
+    }
+    .search-overlay.active .search-box { transform: translateY(0); }
+    .search-input-wrap {
+      display: flex; gap: 10px; align-items: center;
+      border: 2px solid var(--border); border-radius: 10px; padding: 10px 14px;
+    }
+    .search-input-wrap input {
+      flex: 1; border: none; outline: none;
+      font-size: 16px; color: var(--text-dark); font-family: 'Poppins', sans-serif;
+    }
+    .search-input-wrap i { color: var(--crimson); font-size: 18px; }
+    .search-tags { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .search-tag {
+      background: var(--blush); color: var(--crimson);
+      padding: 4px 12px; border-radius: 20px; font-size: 12px;
+      cursor: pointer; border: 1px solid var(--border); transition: background .2s;
+    }
+    .search-tag:hover { background: var(--crimson); color: white; }
+    .search-close {
+      float: right; background: none; border: none; font-size: 22px;
+      cursor: pointer; color: var(--text-light); margin-bottom: 10px; line-height: 1;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 92vh;
+      background: linear-gradient(135deg, #0d0004 0%, #2D1B24 40%, #1a0810 100%);
+      position: relative; overflow: hidden;
+      display: flex; align-items: center;
+    }
+
+    /* Shimmer particles */
+    .particles { position: absolute; inset: 0; pointer-events: none; }
+    .particle {
+      position: absolute; border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,175,55,0.9), transparent);
+      animation: float-particle 6s infinite ease-in-out;
+    }
+
+    @keyframes float-particle {
+      0%, 100% { transform: translateY(0) scale(1); opacity: .6; }
+      50% { transform: translateY(-20px) scale(1.3); opacity: 1; }
+    }
+
+    /* Decorative mandala ring */
+    .hero-ring {
+      position: absolute; right: -60px; top: 50%; transform: translateY(-50%);
+      width: 600px; height: 600px; opacity: 0.07;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+    }
+    .hero-ring::before {
+      content: ''; position: absolute; inset: 30px;
+      border: 1px solid var(--gold); border-radius: 50%;
+    }
+    .hero-ring::after {
+      content: ''; position: absolute; inset: 60px;
+      border: 1px solid var(--gold); border-radius: 50%;
+    }
+
+    .hero-inner {
+      position: relative; z-index: 2;
+      display: flex; align-items: center; justify-content: space-between;
+      width: 90%; margin: 0 auto; gap: 40px;
+      padding: 60px 0;
+    }
+    .hero-text { max-width: 600px; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(212,175,55,0.12); border: 1px solid rgba(212,175,55,0.3);
+      color: var(--gold); padding: 6px 16px; border-radius: 24px;
+      font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .hero-eyebrow i { font-size: 10px; }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 900; color: white; line-height: 1.1; margin-bottom: 8px;
+    }
+    .hero-title span { color: var(--gold); }
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1rem, 2.5vw, 1.45rem);
+      color: rgba(255,255,255,0.75); font-style: italic;
+      margin-bottom: 12px; font-weight: 400;
+    }
+    .hero-tagline {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+      background-size: 200% auto;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      font-size: clamp(0.85rem, 1.8vw, 1.05rem); font-weight: 600;
+      letter-spacing: 0.5px; margin-bottom: 28px;
+      animation: shimmer-text 3s linear infinite;
+    }
+    @keyframes shimmer-text { to { background-position: 200% center; } }
+
+    .hero-divider {
+      width: 60px; height: 2px;
+      background: linear-gradient(90deg, var(--crimson), var(--gold));
+      margin-bottom: 28px; border-radius: 2px;
+    }
+
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 40px; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--crimson), #a0162c);
+      color: white; padding: 14px 32px; border-radius: 30px;
+      font-weight: 600; font-size: 14px; border: none; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px;
+      text-decoration: none; transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 8px 24px rgba(196,30,58,0.4);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(196,30,58,0.5); }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--charcoal); padding: 14px 32px; border-radius: 30px;
+      font-weight: 700; font-size: 14px; border: none; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px;
+      text-decoration: none; transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 8px 24px var(--shadow-gold);
+    }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 12px 32px var(--shadow-gold); }
+    .btn-whatsapp {
+      background: #25D366; color: white; padding: 14px 32px; border-radius: 30px;
+      font-weight: 600; font-size: 14px; border: none; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px;
+      text-decoration: none; transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 8px 24px rgba(37,211,102,0.35);
+    }
+    .btn-whatsapp:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(37,211,102,0.45); }
+    .btn-outline-white {
+      background: transparent; color: white; border: 1.5px solid rgba(255,255,255,0.5);
+      padding: 14px 28px; border-radius: 30px; font-weight: 600; font-size: 14px;
+      cursor: pointer; text-decoration: none; transition: background .2s, border-color .2s;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-outline-white:hover { background: rgba(255,255,255,0.1); border-color: white; }
+
+    .hero-stats {
+      display: flex; gap: 32px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 24px;
+    }
+    .stat { text-align: center; }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--gold); line-height: 1; }
+    .stat-label { font-size: 11px; color: rgba(255,255,255,0.5); letter-spacing: 0.5px; margin-top: 2px; }
+
+    /* Hero product showcase */
+    .hero-showcase {
+      flex-shrink: 0;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+      max-width: 380px;
+    }
+    .showcase-card {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(212,175,55,0.2);
+      border-radius: 16px; padding: 20px 16px; text-align: center;
+      backdrop-filter: blur(10px); transition: transform .3s, border-color .3s;
+      cursor: pointer;
+    }
+    .showcase-card:hover { transform: translateY(-4px); border-color: rgba(212,175,55,0.5); }
+    .showcase-card.large { grid-column: span 2; display: flex; align-items: center; gap: 16px; text-align: left; }
+    .showcase-card .icon { font-size: 2rem; margin-bottom: 8px; }
+    .showcase-card.large .icon { font-size: 2.5rem; margin-bottom: 0; flex-shrink: 0; }
+    .showcase-card .sc-title { font-size: 13px; font-weight: 600; color: white; }
+    .showcase-card .sc-sub { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+    .showcase-card .sc-badge {
+      display: inline-block; margin-top: 6px;
+      background: rgba(212,175,55,0.2); color: var(--gold);
+      font-size: 10px; padding: 2px 8px; border-radius: 10px; font-weight: 600;
+    }
+
+    /* ── ANNOUNCEMENT STRIP ── */
+    .announcement {
+      background: linear-gradient(90deg, var(--crimson), var(--deep-rose), var(--crimson));
+      background-size: 200% auto; animation: shimmer-bg 4s linear infinite;
+      color: white; text-align: center; padding: 10px;
+      font-size: 13px; font-weight: 500; letter-spacing: 0.3px;
+    }
+    @keyframes shimmer-bg { to { background-position: 200% center; } }
+    .announcement i { color: var(--gold-light); margin: 0 8px; }
+
+    /* ── SECTIONS COMMON ── */
+    section { padding: 80px 5%; }
+    .section-head { text-align: center; margin-bottom: 50px; }
+    .eyebrow {
+      display: inline-block; color: var(--crimson); font-size: 11px;
+      font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 700; color: var(--text-dark); line-height: 1.2; margin-bottom: 12px;
+    }
+    .section-title em { color: var(--crimson); font-style: normal; }
+    .section-desc { color: var(--text-light); font-size: 15px; max-width: 560px; margin: 0 auto; line-height: 1.7; }
+    .title-ornament {
+      display: flex; align-items: center; justify-content: center;
+      gap: 12px; margin-top: 14px;
+    }
+    .ornament-line { width: 50px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+    .ornament-line.right { background: linear-gradient(90deg, var(--gold), transparent); }
+    .ornament-diamond {
+      width: 8px; height: 8px;
+      background: var(--gold); transform: rotate(45deg);
+    }
+
+    /* ── CATEGORIES ── */
+    .categories { background: var(--light-blush); }
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 20px;
+    }
+    .cat-card {
+      background: white; border-radius: 20px; padding: 28px 16px;
+      text-align: center; cursor: pointer;
+      border: 1.5px solid var(--border);
+      transition: transform .3s, box-shadow .3s, border-color .3s;
+      text-decoration: none; display: block;
+    }
+    .cat-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px var(--shadow);
+      border-color: var(--crimson);
+    }
+    .cat-icon {
+      width: 68px; height: 68px; margin: 0 auto 14px;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; position: relative; overflow: hidden;
+    }
+    .cat-icon::before {
+      content: ''; position: absolute; inset: 0;
+      background: inherit; opacity: 0.15; border-radius: 50%;
+    }
+    .cat-icon.c1 { background: linear-gradient(135deg, #ff6b9d, #c2185b); }
+    .cat-icon.c2 { background: linear-gradient(135deg, var(--gold), #e6a817); }
+    .cat-icon.c3 { background: linear-gradient(135deg, #9c27b0, #673ab7); }
+    .cat-icon.c4 { background: linear-gradient(135deg, #e91e63, #f06292); }
+    .cat-icon.c5 { background: linear-gradient(135deg, #ff5722, #ff9800); }
+    .cat-icon.c6 { background: linear-gradient(135deg, var(--crimson), #ff6b6b); }
+    .cat-name { font-size: 13px; font-weight: 600; color: var(--text-dark); margin-bottom: 4px; }
+    .cat-count { font-size: 11px; color: var(--text-light); }
+
+    /* ── PRODUCTS ── */
+    .products { background: white; }
+    .filter-row {
+      display: flex; gap: 10px; justify-content: center;
+      flex-wrap: wrap; margin-bottom: 36px;
+    }
+    .filter-btn {
+      background: var(--light-blush); border: 1.5px solid var(--border);
+      color: var(--text-mid); padding: 8px 20px; border-radius: 24px;
+      font-size: 12px; font-weight: 500; cursor: pointer; transition: .2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--crimson); color: white; border-color: var(--crimson);
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 24px;
+    }
+    .prod-card {
+      border-radius: 18px; overflow: hidden;
+      border: 1.5px solid var(--border); background: white;
+      transition: transform .3s, box-shadow .3s;
+      position: relative;
+    }
+    .prod-card:hover { transform: translateY(-6px); box-shadow: 0 20px 48px var(--shadow); }
+    .prod-img {
+      height: 200px; position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+    }
+    .prod-img-bg {
+      position: absolute; inset: 0;
+    }
+    .prod-badge {
+      position: absolute; top: 12px; left: 12px; z-index: 1;
+      background: var(--crimson); color: white;
+      font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 10px; letter-spacing: 0.5px;
+    }
+    .prod-badge.new { background: var(--gold); color: var(--charcoal); }
+    .prod-badge.hot { background: #ff5722; }
+    .prod-wishlist {
+      position: absolute; top: 12px; right: 12px; z-index: 1;
+      background: white; border: none; width: 32px; height: 32px;
+      border-radius: 50%; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-light); font-size: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: color .2s;
+    }
+    .prod-wishlist:hover, .prod-wishlist.active { color: var(--crimson); }
+    .prod-info { padding: 16px; }
+    .prod-name { font-size: 13px; font-weight: 600; color: var(--text-dark); margin-bottom: 4px; }
+    .prod-category { font-size: 11px; color: var(--text-light); margin-bottom: 8px; }
+    .prod-price { margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .price-current { font-size: 16px; font-weight: 700; color: var(--crimson); }
+    .price-old { font-size: 12px; color: var(--text-light); text-decoration: line-through; }
+    .prod-stars { color: var(--gold); font-size: 11px; margin-bottom: 10px; }
+    .prod-stars span { color: var(--text-light); font-size: 11px; margin-left: 4px; }
+    .prod-actions { display: flex; gap: 8px; }
+    .btn-cart {
+      flex: 1; background: linear-gradient(135deg, var(--crimson), var(--deep-rose));
+      color: white; border: none; padding: 9px 0; border-radius: 10px;
+      font-size: 12px; font-weight: 600; cursor: pointer; transition: .2s;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-cart:hover { box-shadow: 0 6px 20px var(--shadow); }
+    .btn-wa-sm {
+      background: #25D366; color: white; border: none;
+      width: 38px; border-radius: 10px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; transition: .2s; flex-shrink: 0;
+    }
+    .btn-wa-sm:hover { background: #1aac52; }
+
+    /* ── ABOUT ── */
+    .about { background: var(--light-blush); }
+    .about-inner {
+      display: flex; align-items: center; gap: 60px;
+      max-width: 1100px; margin: 0 auto;
+    }
+    .about-visual {
+      flex-shrink: 0; width: 340px;
+      position: relative;
+    }
+    .about-img-box {
+      width: 100%; height: 400px; border-radius: 24px;
+      background: linear-gradient(135deg, var(--crimson), var(--deep-rose), #6b0022);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      box-shadow: 0 20px 60px var(--shadow);
+    }
+    .about-img-box .big-icon { font-size: 8rem; opacity: 0.3; }
+    .about-img-box .icons-grid {
+      position: absolute; inset: 0; padding: 24px;
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;
+      align-items: center; justify-items: center;
+    }
+    .about-img-box .icons-grid span { font-size: 2.5rem; }
+    .about-float {
+      position: absolute; bottom: -20px; right: -20px;
+      background: white; border-radius: 16px; padding: 16px 20px;
+      box-shadow: 0 8px 32px var(--shadow);
+      display: flex; align-items: center; gap: 12px;
+    }
+    .about-float .af-icon { font-size: 2rem; }
+    .about-float .af-text { line-height: 1.2; }
+    .about-float .af-num { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--crimson); }
+    .about-float .af-label { font-size: 11px; color: var(--text-light); }
+
+    .about-content { flex: 1; }
+    .about-features { display: flex; flex-direction: column; gap: 18px; margin: 24px 0; }
+    .about-feature { display: flex; gap: 14px; align-items: flex-start; }
+    .feat-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--crimson), var(--deep-rose));
+      border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 18px;
+    }
+    .feat-text .ft-title { font-size: 14px; font-weight: 600; color: var(--text-dark); margin-bottom: 2px; }
+    .feat-text .ft-desc { font-size: 13px; color: var(--text-light); line-height: 1.5; }
+
+    /* ── GALLERY ── */
+    .gallery { background: var(--charcoal); }
+    .gallery .section-title { color: white; }
+    .gallery .eyebrow { color: var(--gold); }
+    .gallery .section-desc { color: rgba(255,255,255,0.55); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto;
+      gap: 16px;
+    }
+    .gallery-item {
+      border-radius: 16px; overflow: hidden; cursor: pointer;
+      position: relative;
+      transition: transform .3s;
+    }
+    .gallery-item:hover { transform: scale(1.02); }
+    .gallery-item.large { grid-column: span 2; }
+    .gallery-item.tall { grid-row: span 2; }
+    .gal-img {
+      width: 100%; height: 200px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3.5rem; position: relative;
+    }
+    .gallery-item.large .gal-img { height: 260px; }
+    .gallery-item.tall .gal-img { height: 100%; min-height: 416px; }
+    .gal-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.7));
+      opacity: 0; transition: opacity .3s;
+      display: flex; align-items: flex-end; padding: 16px;
+    }
+    .gallery-item:hover .gal-overlay { opacity: 1; }
+    .gal-overlay-text { color: white; font-size: 13px; font-weight: 600; }
+
+    /* ── REVIEWS ── */
+    .reviews { background: var(--light-blush); }
+    .reviews-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px;
+    }
+    .review-card {
+      background: white; border-radius: 20px; padding: 24px;
+      border: 1.5px solid var(--border);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+      transition: transform .3s, box-shadow .3s;
+    }
+    .review-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px var(--shadow); }
+    .review-stars { color: var(--gold); font-size: 14px; margin-bottom: 12px; }
+    .review-text { font-size: 14px; color: var(--text-mid); line-height: 1.7; font-style: italic; margin-bottom: 16px; }
+    .review-author { display: flex; align-items: center; gap: 12px; }
+    .review-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 16px; color: white; flex-shrink: 0;
+    }
+    .review-name { font-size: 13px; font-weight: 600; color: var(--text-dark); }
+    .review-location { font-size: 11px; color: var(--text-light); }
+    .review-quote {
+      font-size: 3rem; color: var(--blush); line-height: 1;
+      font-family: 'Playfair Display', serif; float: right; margin-top: -10px;
+    }
+
+    /* ── CONTACT ── */
+    .contact { background: white; }
+    .contact-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+      max-width: 1100px; margin: 0 auto;
+    }
+    .contact-info { display: flex; flex-direction: column; gap: 20px; }
+    .contact-item {
+      display: flex; gap: 16px; align-items: flex-start;
+      background: var(--light-blush); border-radius: 16px; padding: 20px;
+      border: 1.5px solid var(--border);
+    }
+    .contact-icon {
+      width: 46px; height: 46px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--crimson), var(--deep-rose));
+      border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 18px;
+    }
+    .contact-item-text .ci-label { font-size: 11px; font-weight: 600; color: var(--text-light); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+    .contact-item-text .ci-value { font-size: 15px; font-weight: 600; color: var(--text-dark); line-height: 1.4; }
+    .contact-item-text .ci-sub { font-size: 12px; color: var(--text-light); margin-top: 2px; }
+    .wa-cta-box {
+      background: linear-gradient(135deg, #0f3d23, #1a6b3a);
+      border-radius: 20px; padding: 28px; text-align: center;
+    }
+    .wa-cta-box .wa-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: white; margin-bottom: 8px; }
+    .wa-cta-box .wa-desc { font-size: 13px; color: rgba(255,255,255,0.7); margin-bottom: 20px; line-height: 1.6; }
+    .btn-wa-full {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: #25D366; color: white; padding: 13px 28px;
+      border-radius: 30px; font-weight: 700; font-size: 14px;
+      text-decoration: none; transition: .2s;
+      box-shadow: 0 8px 24px rgba(37,211,102,0.35);
+    }
+    .btn-wa-full:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(37,211,102,0.45); }
+
+    .contact-form-side {}
+    .form-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--text-dark); margin-bottom: 6px; }
+    .form-subtitle { font-size: 13px; color: var(--text-light); margin-bottom: 24px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 600; color: var(--text-mid); margin-bottom: 6px; letter-spacing: 0.3px; }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%; padding: 12px 16px;
+      border: 1.5px solid var(--border); border-radius: 10px;
+      font-family: 'Poppins', sans-serif; font-size: 13px; color: var(--text-dark);
+      outline: none; transition: border-color .2s;
+      background: white;
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+      border-color: var(--crimson);
+    }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .map-placeholder {
+      height: 200px; background: var(--light-blush);
+      border-radius: 14px; display: flex; align-items: center; justify-content: center;
+      border: 1.5px dashed var(--border); margin-top: 16px; flex-direction: column; gap: 10px;
+      color: var(--text-light); font-size: 13px; cursor: pointer;
+    }
+    .map-placeholder i { font-size: 2rem; color: var(--crimson); }
+    .map-placeholder a { color: var(--crimson); text-decoration: none; font-weight: 600; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--charcoal);
+      color: rgba(255,255,255,0.7);
+    }
+    .footer-top {
+      padding: 60px 5% 40px;
+      display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 40px;
+    }
+    .footer-brand {}
+    .footer-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .footer-logo .fl-icon {
+      width: 46px; height: 46px;
+      background: linear-gradient(135deg, var(--crimson), var(--gold));
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 20px; color: white;
+    }
+    .footer-logo .fl-text .name { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; color: white; }
+    .footer-logo .fl-text .sub { font-size: 9px; color: var(--gold); letter-spacing: 1.5px; text-transform: uppercase; }
+    .footer-brand p { font-size: 13px; line-height: 1.8; margin-bottom: 20px; }
+    .social-links { display: flex; gap: 10px; }
+    .social-link {
+      width: 38px; height: 38px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; text-decoration: none; transition: .2s;
+      border: 1px solid rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.6);
+    }
+    .social-link:hover { background: var(--crimson); color: white; border-color: var(--crimson); }
+    .social-link.wa:hover { background: #25D366; border-color: #25D366; }
+    .footer-col h4 {
+      font-size: 13px; font-weight: 700; color: white;
+      letter-spacing: 1px; text-transform: uppercase; margin-bottom: 18px;
+      padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 13px; transition: color .2s; display: flex; align-items: center; gap: 6px; }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-links a i { font-size: 10px; color: var(--crimson); }
+    .footer-contact-item { display: flex; gap: 10px; margin-bottom: 14px; font-size: 13px; }
+    .footer-contact-item i { color: var(--gold); margin-top: 2px; flex-shrink: 0; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 18px 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 12px;
+    }
+    .footer-bottom span { color: var(--gold); }
+
+    /* ── CART DRAWER ── */
+    .cart-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+      z-index: 1500; opacity: 0; pointer-events: none; transition: opacity .3s;
+    }
+    .cart-overlay.active { opacity: 1; pointer-events: all; }
+    .cart-drawer {
+      position: fixed; right: 0; top: 0; bottom: 0; width: 360px;
+      background: white; z-index: 1600;
+      transform: translateX(100%); transition: transform .3s ease;
+      display: flex; flex-direction: column;
+      box-shadow: -8px 0 40px rgba(0,0,0,0.2);
+    }
+    .cart-drawer.active { transform: translateX(0); }
+    .cart-header {
+      padding: 20px 24px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .cart-header h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; }
+    .cart-close { background: none; border: none; font-size: 20px; cursor: pointer; color: var(--text-light); }
+    .cart-body { flex: 1; overflow-y: auto; padding: 16px 24px; }
+    .cart-empty { text-align: center; padding: 60px 0; color: var(--text-light); }
+    .cart-empty i { font-size: 3rem; color: var(--blush); margin-bottom: 12px; }
+    .cart-item { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .cart-item-img {
+      width: 64px; height: 64px; border-radius: 10px;
+      background: var(--blush); display: flex; align-items: center; justify-content: center; font-size: 1.8rem;
+      flex-shrink: 0;
+    }
+    .cart-item-info { flex: 1; }
+    .cart-item-name { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    .cart-item-price { font-size: 14px; font-weight: 700; color: var(--crimson); }
+    .cart-item-remove { background: none; border: none; color: var(--text-light); cursor: pointer; font-size: 14px; }
+    .cart-footer { padding: 16px 24px; border-top: 1px solid var(--border); }
+    .cart-total { display: flex; justify-content: space-between; font-weight: 700; font-size: 16px; margin-bottom: 14px; }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: var(--charcoal); color: white; padding: 12px 24px;
+      border-radius: 30px; font-size: 13px; font-weight: 500;
+      z-index: 3000; transition: transform .3s;
+      display: flex; align-items: center; gap: 10px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.3);
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .toast i { color: var(--gold); }
+
+    /* ── FLOATING WA ── */
+    .floating-wa {
+      position: fixed; bottom: 30px; right: 30px; z-index: 999;
+      width: 56px; height: 56px; border-radius: 50%;
+      background: #25D366; color: white; border: none;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; cursor: pointer; text-decoration: none;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.45);
+      animation: pulse-wa 2.5s infinite;
+    }
+    @keyframes pulse-wa {
+      0%, 100% { box-shadow: 0 6px 24px rgba(37,211,102,0.45); }
+      50% { box-shadow: 0 6px 36px rgba(37,211,102,0.7), 0 0 0 10px rgba(37,211,102,0.12); }
+    }
+
+    /* ── MOBILE NAV DRAWER ── */
+    .mobile-nav {
+      position: fixed; inset: 0; background: white; z-index: 1800;
+      padding: 24px; transform: translateX(-100%); transition: transform .3s;
+      display: flex; flex-direction: column; gap: 0;
+    }
+    .mobile-nav.active { transform: translateX(0); }
+    .mobile-nav-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; }
+    .mobile-nav-close { background: none; border: none; font-size: 24px; cursor: pointer; color: var(--text-dark); }
+    .mobile-nav-links { list-style: none; display: flex; flex-direction: column; }
+    .mobile-nav-links a {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 0; border-bottom: 1px solid var(--border);
+      text-decoration: none; color: var(--text-dark); font-size: 15px; font-weight: 500;
+    }
+    .mobile-nav-links a i { color: var(--crimson); font-size: 12px; }
+    .mobile-nav-footer { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
+
+    /* ── SCROLL TO TOP ── */
+    .scroll-top {
+      position: fixed; bottom: 30px; left: 30px; z-index: 999;
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--crimson); color: white; border: none;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; cursor: pointer; opacity: 0;
+      transition: opacity .3s, transform .3s;
+      box-shadow: 0 4px 16px var(--shadow);
+    }
+    .scroll-top.visible { opacity: 1; }
+    .scroll-top:hover { transform: translateY(-3px); }
+
+    /* ── ANIMATIONS ── */
+    .fade-up {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .hero-inner { flex-direction: column; text-align: center; }
+      .hero-btns { justify-content: center; }
+      .hero-stats { justify-content: center; }
+      .hero-showcase { max-width: 100%; width: 100%; }
+      .about-inner { flex-direction: column; }
+      .about-visual { width: 100%; max-width: 340px; margin: 0 auto; }
+      .contact-inner { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-item.large { grid-column: span 2; }
+      .gallery-item.tall { grid-row: span 1; }
+      .gallery-item.tall .gal-img { min-height: 200px; }
+    }
+    @media (max-width: 600px) {
+      section { padding: 60px 4%; }
+      .footer-top { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .hero-showcase { grid-template-columns: 1fr 1fr; }
+      .showcase-card.large { grid-column: span 2; }
+      .cart-drawer { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <span>📍 Kasaya Chauk, Ramkola Road, Kasaya, Kushinagar</span>
+  <span>|</span>
+  <a href="tel:9565865265">📞 9565865265</a>
+  <span>|</span>
+  <span>⏰ Mon–Sun: 9 AM – 9 PM</span>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-icon">🌸</div>
+    <div class="logo-text">
+      <span class="name">Pragya Enterprises</span>
+      <span class="sub">Bangles &amp; Garments</span>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#categories">Categories</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#about">About Us</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+
+  <div class="nav-actions">
+    <button class="nav-btn" onclick="openSearch()" title="Search"><i class="fas fa-search"></i></button>
+    <button class="nav-btn" onclick="openCart()" title="Cart">
+      <i class="fas fa-shopping-bag"></i>
+      <span class="badge" id="cart-badge">0</span>
+    </button>
+    <button class="nav-btn" title="Wishlist"><i class="far fa-heart"></i></button>
+    <button class="hamburger" onclick="openMobileNav()">
+      <span></span><span></span><span></span>
+    </button>
+    <a href="tel:9565865265" class="nav-cta">📞 Call Now</a>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobile-nav">
+  <div class="mobile-nav-header">
+    <div class="nav-logo">
+      <div class="logo-icon">🌸</div>
+      <div class="logo-text">
+        <span class="name" style="color:var(--crimson)">Pragya Enterprises</span>
+        <span class="sub">Bangles &amp; Garments</span>
+      </div>
+    </div>
+    <button class="mobile-nav-close" onclick="closeMobileNav()">✕</button>
+  </div>
+  <ul class="mobile-nav-links">
+    <li><a href="#home" onclick="closeMobileNav()">Home <i class="fas fa-chevron-right"></i></a></li>
+    <li><a href="#categories" onclick="closeMobileNav()">Categories <i class="fas fa-chevron-right"></i></a></li>
+    <li><a href="#products" onclick="closeMobileNav()">Products <i class="fas fa-chevron-right"></i></a></li>
+    <li><a href="#about" onclick="closeMobileNav()">About Us <i class="fas fa-chevron-right"></i></a></li>
+    <li><a href="#gallery" onclick="closeMobileNav()">Gallery <i class="fas fa-chevron-right"></i></a></li>
+    <li><a href="#contact" onclick="closeMobileNav()">Contact <i class="fas fa-chevron-right"></i></a></li>
+  </ul>
+  <div class="mobile-nav-footer">
+    <a href="https://wa.me/919565865265" class="btn-whatsapp" style="justify-content:center"><i class="fab fa-whatsapp"></i> WhatsApp Order</a>
+    <a href="tel:9565865265" class="btn-primary" style="justify-content:center"><i class="fas fa-phone"></i> Call Us</a>
+  </div>
+</div>
+
+<!-- SEARCH OVERLAY -->
+<div class="search-overlay" id="search-overlay" onclick="closeSearchOnBg(event)">
+  <div class="search-box">
+    <button class="search-close" onclick="closeSearch()">✕</button>
+    <div style="clear:both; margin-bottom:10px; font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:700; color:var(--text-dark)">Search Products</div>
+    <div class="search-input-wrap">
+      <i class="fas fa-search"></i>
+      <input type="text" placeholder="Search bangles, cosmetics, handbags…" id="search-input" />
+    </div>
+    <div class="search-tags">
+      <span class="search-tag">💄 Lipstick</span>
+      <span class="search-tag">💍 Bangles</span>
+      <span class="search-tag">👜 Handbags</span>
+      <span class="search-tag">👗 Sarees</span>
+      <span class="search-tag">🎁 Gift Items</span>
+      <span class="search-tag">💅 Nail Polish</span>
+      <span class="search-tag">💎 Bridal Set</span>
+    </div>
+  </div>
+</div>
+
+<!-- CART OVERLAY -->
+<div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-header">
+    <h3>🛍️ Shopping Bag</h3>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-body" id="cart-body">
+    <div class="cart-empty">
+      <div><i class="fas fa-shopping-bag"></i></div>
+      <div style="margin-top:10px; font-weight:600; color:var(--text-dark)">Your bag is empty</div>
+      <div style="font-size:12px; margin-top:4px">Add some beautiful products!</div>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total"><span>Total</span><span id="cart-total">₹0</span></div>
+    <a href="https://wa.me/919565865265?text=Hello!%20I%20want%20to%20place%20an%20order%20from%20Praja%20Enterprises" class="btn-whatsapp" style="width:100%;justify-content:center;text-decoration:none">
+      <i class="fab fa-whatsapp"></i> Order via WhatsApp
+    </a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="particles" id="particles"></div>
+  <div class="hero-ring"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-eyebrow"><i class="fas fa-gem"></i> Kushinagar's Trusted Beauty Store</div>
+      <h1 class="hero-title">Pragya<br><span>Enterprises</span></h1>
+      <div class="hero-subtitle">Bangles &amp; Garments</div>
+      <div class="hero-tagline">"Sabhi Prakar Ke Shringar Saman Uchit Mulya Par"</div>
+      <div class="hero-divider"></div>
+      <div class="hero-btns">
+        <a href="#products" class="btn-primary"><i class="fas fa-store"></i> Shop Now</a>
+        <a href="https://wa.me/919565865265?text=Hello!%20I%20want%20to%20shop%20from%20Praja%20Enterprises" class="btn-whatsapp" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp Order</a>
+        <a href="#contact" class="btn-outline-white"><i class="fas fa-phone-alt"></i> Contact Us</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Products</div></div>
+        <div class="stat"><div class="stat-num">1000+</div><div class="stat-label">Happy Customers</div></div>
+        <div class="stat"><div class="stat-num">10+</div><div class="stat-label">Years Experience</div></div>
+        <div class="stat"><div class="stat-num">6</div><div class="stat-label">Categories</div></div>
+      </div>
+    </div>
+    <div class="hero-showcase">
+      <div class="showcase-card large">
+        <div class="icon">👰</div>
+        <div>
+          <div class="sc-title">Bridal Collection 2025</div>
+          <div class="sc-sub">Complete bridal shringar sets</div>
+          <span class="sc-badge">NEW ARRIVALS</span>
+        </div>
+      </div>
+      <div class="showcase-card">
+        <div class="icon">💍</div>
+        <div class="sc-title">Chudi Collection</div>
+        <div class="sc-sub">100+ designs</div>
+        <span class="sc-badge">BESTSELLER</span>
+      </div>
+      <div class="showcase-card">
+        <div class="icon">💄</div>
+        <div class="sc-title">Cosmetics</div>
+        <div class="sc-sub">Top brands</div>
+        <span class="sc-badge">HOT</span>
+      </div>
+      <div class="showcase-card">
+        <div class="icon">👜</div>
+        <div class="sc-title">Handbags</div>
+        <div class="sc-sub">Latest styles</div>
+        <span class="sc-badge">TRENDING</span>
+      </div>
+      <div class="showcase-card">
+        <div class="icon">🎁</div>
+        <div class="sc-title">Gift Items</div>
+        <div class="sc-sub">Perfect gifts</div>
+        <span class="sc-badge">SPECIAL</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANNOUNCEMENT -->
+<div class="announcement">
+  <i class="fas fa-star"></i>
+  FREE home delivery on orders above ₹1000 | Call us: 9565865265
+  <i class="fas fa-star"></i>
+  Special discount on Bridal Collections — Visit us at Kasaya Chauk!
+  <i class="fas fa-star"></i>
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+  <div class="section-head fade-up">
+    <div class="eyebrow">Our Collections</div>
+    <h2 class="section-title">Shop by <em>Category</em></h2>
+    <div class="title-ornament">
+      <div class="ornament-line"></div>
+      <div class="ornament-diamond"></div>
+      <div class="ornament-line right"></div>
+    </div>
+    <p class="section-desc">Explore our wide range of beauty, fashion and lifestyle products curated for every woman</p>
+  </div>
+  <div class="categories-grid fade-up">
+    <a href="#products" class="cat-card">
+      <div class="cat-icon c1">💄</div>
+      <div class="cat-name">Cosmetics</div>
+      <div class="cat-count">Lipstick, Foundation &amp; More</div>
+    </a>
+    <a href="#products" class="cat-card">
+      <div class="cat-icon c2">💍</div>
+      <div class="cat-name">Chudi Collection</div>
+      <div class="cat-count">Glass, Metal, Designer</div>
+    </a>
+    <a href="#products" class="cat-card">
+      <div class="cat-icon c3">👜</div>
+      <div class="cat-name">Ladies Handbags</div>
+      <div class="cat-count">Clutch, Tote, Sling</div>
+    </a>
+    <a href="#products" class="cat-card">
+      <div class="cat-icon c4">👗</div>
+      <div class="cat-name">Garments</div>
+      <div class="cat-count">Sarees, Suits, Lehengas</div>
+    </a>
+    <a href="#products" class="cat-card">
+      <div class="cat-icon c5">🎁</div>
+      <div class="cat-name">Gift Items</div>
+      <div class="cat-count">Birthday, Wedding Gifts</div>
+    </a>
+    <a href="#products" class="cat-card">
+      <div class="cat-icon c6">👰</div>
+      <div class="cat-name">Bridal Collection</div>
+      <div class="cat-count">Full Bridal Sets</div>
+    </a>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="section-head fade-up">
+    <div class="eyebrow">Featured Products</div>
+    <h2 class="section-title">Our <em>Best Sellers</em></h2>
+    <div class="title-ornament">
+      <div class="ornament-line"></div>
+      <div class="ornament-diamond"></div>
+      <div class="ornament-line right"></div>
+    </div>
+  </div>
+  <div class="filter-row fade-up">
+    <button class="filter-btn active" onclick="filterProducts('all', this)">All Products</button>
+    <button class="filter-btn" onclick="filterProducts('cosmetics', this)">💄 Cosmetics</button>
+    <button class="filter-btn" onclick="filterProducts('bangles', this)">💍 Bangles</button>
+    <button class="filter-btn" onclick="filterProducts('handbags', this)">👜 Handbags</button>
+    <button class="filter-btn" onclick="filterProducts('garments', this)">👗 Garments</button>
+    <button class="filter-btn" onclick="filterProducts('bridal', this)">👰 Bridal</button>
+    <button class="filter-btn" onclick="filterProducts('gifts', this)">🎁 Gifts</button>
+  </div>
+  <div class="products-grid" id="products-grid"></div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-visual fade-up">
+      <div class="about-img-box">
+        <div class="icons-grid">
+          <span>💄</span><span>💍</span><span>👜</span>
+          <span>👗</span><span>🎁</span><span>💅</span>
+          <span>👰</span><span>💎</span><span>🌸</span>
+        </div>
+      </div>
+      <div class="about-float">
+        <div class="af-icon">🌸</div>
+        <div class="af-text">
+          <div class="af-num">1000+</div>
+          <div class="af-label">Happy Customers</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-content fade-up">
+      <div class="eyebrow">About Us</div>
+      <h2 class="section-title">Pragya <em>Enterprises</em></h2>
+      <div class="title-ornament" style="justify-content:flex-start; margin-bottom:20px">
+        <div class="ornament-line"></div>
+        <div class="ornament-diamond"></div>
+        <div class="ornament-line right"></div>
+      </div>
+      <p style="color:var(--text-mid); font-size:15px; line-height:1.8; margin-bottom:8px">
+        <strong>Pragya Enterprises</strong> mein aapko cosmetics, bangles, handbags, garments aur anya shringar saman uchit mulya par uplabdh hai.
+      </p>
+      <p style="color:var(--text-mid); font-size:15px; line-height:1.8; margin-bottom:24px">
+        Hamara uddeshya customers ko <strong>quality products</strong> aur <strong>best service</strong> dena hai. Kasaya Chauk par hamara shop aapki har shringar ki zarurat puri karta hai — from daily cosmetics to complete bridal collections.
+      </p>
+      <div class="about-features">
+        <div class="about-feature">
+          <div class="feat-icon"><i class="fas fa-shield-alt"></i></div>
+          <div class="feat-text">
+            <div class="ft-title">Quality Guaranteed</div>
+            <div class="ft-desc">Sabhi products genuine aur certified brands ke hain</div>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="feat-icon"><i class="fas fa-tag"></i></div>
+          <div class="feat-text">
+            <div class="ft-title">Best Price Promise</div>
+            <div class="ft-desc">Sabse sasta daam, market se best prices guaranteed</div>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="feat-icon"><i class="fas fa-heart"></i></div>
+          <div class="feat-text">
+            <div class="ft-title">Personal Styling Help</div>
+            <div class="ft-desc">Expert advice for bridal and festive occasions</div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:8px">
+        <a href="#contact" class="btn-primary"><i class="fas fa-store"></i> Visit Our Shop</a>
+        <a href="https://wa.me/919565865265" class="btn-whatsapp" target="_blank"><i class="fab fa-whatsapp"></i> Chat With Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="section-head fade-up">
+    <div class="eyebrow">Photo Gallery</div>
+    <h2 class="section-title">Our <em>Beautiful</em> Collection</h2>
+    <div class="title-ornament">
+      <div class="ornament-line" style="background:linear-gradient(90deg,transparent,rgba(212,175,55,0.5))"></div>
+      <div class="ornament-diamond"></div>
+      <div class="ornament-line right" style="background:linear-gradient(90deg,rgba(212,175,55,0.5),transparent)"></div>
+    </div>
+    <p class="section-desc">A glimpse into our stunning collection of bangles, cosmetics, garments and bridal accessories</p>
+  </div>
+  <div class="gallery-grid fade-up">
+    <div class="gallery-item tall">
+      <div class="gal-img" style="background:linear-gradient(135deg,#3a0020,#8b0050)">💍</div>
+      <div class="gal-overlay"><div class="gal-overlay-text">Bangle Collection</div></div>
+    </div>
+    <div class="gallery-item large">
+      <div class="gal-img" style="background:linear-gradient(135deg,#1a0040,#6b0080)">👰</div>
+      <div class="gal-overlay"><div class="gal-overlay-text">Bridal Collection</div></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gal-img" style="background:linear-gradient(135deg,#2d0015,#7a0035)">💄</div>
+      <div class="gal-overlay"><div class="gal-overlay-text">Cosmetics</div></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gal-img" style="background:linear-gradient(135deg,#0d2040,#1a5080)">👜</div>
+      <div class="gal-overlay"><div class="gal-overlay-text">Handbags</div></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gal-img" style="background:linear-gradient(135deg,#1a2d00,#4a7a00)">👗</div>
+      <div class="gal-overlay"><div class="gal-overlay-text">Garments</div></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gal-img" style="background:linear-gradient(135deg,#3d2000,#a06000)">🎁</div>
+      <div class="gal-overlay"><div class="gal-overlay-text">Gift Items</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="section-head fade-up">
+    <div class="eyebrow">Customer Reviews</div>
+    <h2 class="section-title">What Our <em>Customers Say</em></h2>
+    <div class="title-ornament">
+      <div class="ornament-line"></div>
+      <div class="ornament-diamond"></div>
+      <div class="ornament-line right"></div>
+    </div>
+  </div>
+  <div class="reviews-grid fade-up" id="reviews-grid"></div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-head fade-up">
+    <div class="eyebrow">Get In Touch</div>
+    <h2 class="section-title">Contact <em>Us</em></h2>
+    <div class="title-ornament">
+      <div class="ornament-line"></div>
+      <div class="ornament-diamond"></div>
+      <div class="ornament-line right"></div>
+    </div>
+  </div>
+  <div class="contact-inner">
+    <div class="contact-info fade-up">
+      <div class="contact-item">
+        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <div class="contact-item-text">
+          <div class="ci-label">Our Location</div>
+          <div class="ci-value">Kasaya Chauk, Ramkola Road</div>
+          <div class="ci-sub">Kasaya, Kushinagar, Uttar Pradesh</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+        <div class="contact-item-text">
+          <div class="ci-label">Phone Number</div>
+          <div class="ci-value"><a href="tel:9565865265" style="color:inherit;text-decoration:none">9565865265</a></div>
+          <div class="ci-sub">Available 9 AM – 9 PM, All Days</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><i class="fas fa-clock"></i></div>
+        <div class="contact-item-text">
+          <div class="ci-label">Shop Hours</div>
+          <div class="ci-value">Monday – Sunday</div>
+          <div class="ci-sub">9:00 AM – 9:00 PM</div>
+        </div>
+      </div>
+      <div class="wa-cta-box">
+        <div class="wa-title">💬 Order on WhatsApp</div>
+        <div class="wa-desc">Send us a message on WhatsApp to place your order, ask about products or get price information instantly!</div>
+        <a href="https://wa.me/919565865265?text=Hello%20Praja%20Enterprises!%20I%20want%20to%20know%20about%20your%20products." class="btn-wa-full" target="_blank">
+          <i class="fab fa-whatsapp" style="font-size:18px"></i> Chat on WhatsApp
+        </a>
+      </div>
+      <div class="map-placeholder" onclick="window.open('https://maps.google.com/?q=Kasaya+Chauk+Ramkola+Road+Kasaya+Kushinagar','_blank')">
+        <i class="fas fa-map-marked-alt"></i>
+        <div>Kasaya Chauk, Ramkola Road, Kasaya, Kushinagar</div>
+        <a>View on Google Maps →</a>
+      </div>
+    </div>
+    <div class="contact-form-side fade-up">
+      <div class="form-title">Send an Inquiry</div>
+      <div class="form-subtitle">Fill the form below and we'll get back to you shortly</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name *</label>
+          <input type="text" placeholder="Aapka naam" id="form-name" />
+        </div>
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" placeholder="Mobile number" id="form-phone" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="your@email.com" id="form-email" />
+      </div>
+      <div class="form-group">
+        <label>Product Interested In</label>
+        <select id="form-product">
+          <option value="">Select a category</option>
+          <option>Cosmetics &amp; Beauty Products</option>
+          <option>Bangles (Chudi Collection)</option>
+          <option>Ladies Handbags</option>
+          <option>Garments &amp; Fashion</option>
+          <option>Gift Items</option>
+          <option>Bridal Collection</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Your Message</label>
+        <textarea placeholder="Aap kya jaanna chahte hain? Hame batayein…" id="form-msg"></textarea>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap">
+        <button class="btn-primary" onclick="submitForm()" style="flex:1; justify-content:center"><i class="fas fa-paper-plane"></i> Send Inquiry</button>
+        <a href="javascript:void(0)" onclick="sendViaWhatsApp()" class="btn-whatsapp" style="flex:1; justify-content:center; text-decoration:none"><i class="fab fa-whatsapp"></i> Send via WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <div class="fl-icon">🌸</div>
+        <div class="fl-text">
+          <div class="name">Praja Enterprises</div>
+          <div class="sub">Bangles &amp; Garments</div>
+        </div>
+      </div>
+      <p>Sabhi prakar ke shringar saman uchit mulya par — cosmetics, bangles, handbags, garments aur bridal collections.</p>
+      <div class="social-links">
+        <a href="https://wa.me/919565865265" class="social-link wa" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+        <a href="tel:9565865265" class="social-link"><i class="fas fa-phone"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul class="footer-links">
+        <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+        <li><a href="#categories"><i class="fas fa-chevron-right"></i> Categories</a></li>
+        <li><a href="#products"><i class="fas fa-chevron-right"></i> Products</a></li>
+        <li><a href="#about"><i class="fas fa-chevron-right"></i> About Us</a></li>
+        <li><a href="#gallery"><i class="fas fa-chevron-right"></i> Gallery</a></li>
+        <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Categories</h4>
+      <ul class="footer-links">
+        <li><a href="#products"><i class="fas fa-chevron-right"></i> Cosmetics</a></li>
+        <li><a href="#products"><i class="fas fa-chevron-right"></i> Chudi / Bangles</a></li>
+        <li><a href="#products"><i class="fas fa-chevron-right"></i> Handbags</a></li>
+        <li><a href="#products"><i class="fas fa-chevron-right"></i> Garments</a></li>
+        <li><a href="#products"><i class="fas fa-chevron-right"></i> Gift Items</a></li>
+        <li><a href="#products"><i class="fas fa-chevron-right"></i> Bridal Collection</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>Kasaya Chauk, Ramkola Road, Kasaya, Kushinagar, UP</span></div>
+      <div class="footer-contact-item"><i class="fas fa-phone"></i><a href="tel:9565865265" style="color:inherit;text-decoration:none">9565865265</a></div>
+      <div class="footer-contact-item"><i class="fab fa-whatsapp"></i><a href="https://wa.me/919565865265" style="color:inherit;text-decoration:none">WhatsApp Order</a></div>
+      <div class="footer-contact-item"><i class="fas fa-clock"></i><span>Mon–Sun: 9AM – 9PM</span></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2025 <span>Pragya Enterprises</span>. All rights reserved.</div>
+    <div>Made with ❤️ for Kasaya, Kushinagar</div>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/919565865265?text=Hello%20Praja%20Enterprises!%20I%20want%20to%20place%20an%20order." class="floating-wa" target="_blank" title="Order on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- SCROLL TO TOP -->
+<button class="scroll-top" id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fas fa-chevron-up"></i>
+</button>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="toast-msg">Done!</span></div>
+
+<script>
+  // ── DATA ──
+  const products = [
+    { id:1, name:'Lakme Lipstick Set', category:'cosmetics', emoji:'💄', price:299, oldPrice:450, badge:'Sale', rating:4.5, reviews:28, bg:'linear-gradient(135deg,#c0392b,#e74c3c)' },
+    { id:2, name:'Bridal Bangle Set', category:'bangles', emoji:'💍', price:599, oldPrice:899, badge:'Hot', rating:5, reviews:42, bg:'linear-gradient(135deg,#d4af37,#f0c040)' },
+    { id:3, name:'Stylish Sling Bag', category:'handbags', emoji:'👜', price:449, oldPrice:699, badge:'New', rating:4, reviews:19, bg:'linear-gradient(135deg,#6b3fa0,#9b59b6)' },
+    { id:4, name:'Banarasi Saree', category:'garments', emoji:'👗', price:1299, oldPrice:1800, badge:'Sale', rating:4.8, reviews:35, bg:'linear-gradient(135deg,#1a3a6b,#2980b9)' },
+    { id:5, name:'Complete Makeup Kit', category:'cosmetics', emoji:'💅', price:799, oldPrice:1199, badge:'Hot', rating:4.5, reviews:61, bg:'linear-gradient(135deg,#8e0038,#c0392b)' },
+    { id:6, name:'Glass Chudi Set', category:'bangles', emoji:'🔮', price:149, oldPrice:249, badge:'', rating:4.3, reviews:88, bg:'linear-gradient(135deg,#1abc9c,#16a085)' },
+    { id:7, name:'Designer Gift Hamper', category:'gifts', emoji:'🎁', price:699, oldPrice:999, badge:'New', rating:4.7, reviews:14, bg:'linear-gradient(135deg,#e67e22,#d35400)' },
+    { id:8, name:'Bridal Jewellery Set', category:'bridal', emoji:'👰', price:2499, oldPrice:3500, badge:'Premium', rating:5, reviews:22, bg:'linear-gradient(135deg,#8b0045,#c0392b)' },
+    { id:9, name:'Foundation & Primer', category:'cosmetics', emoji:'🌟', price:349, oldPrice:499, badge:'', rating:4.2, reviews:33, bg:'linear-gradient(135deg,#a04060,#c0607a)' },
+    { id:10, name:'Lehenga Choli', category:'garments', emoji:'🌺', price:1899, oldPrice:2800, badge:'Sale', rating:4.9, reviews:27, bg:'linear-gradient(135deg,#6b0030,#c41e3a)' },
+    { id:11, name:'Tote Handbag', category:'handbags', emoji:'🛍️', price:549, oldPrice:799, badge:'', rating:4.1, reviews:16, bg:'linear-gradient(135deg,#2c3e50,#3498db)' },
+    { id:12, name:'Mehndi Gift Set', category:'gifts', emoji:'🌿', price:199, oldPrice:299, badge:'New', rating:4.6, reviews:51, bg:'linear-gradient(135deg,#1d6f42,#27ae60)' },
+  ];
+
+  const reviews = [
+    { name:'Sunita Devi', location:'Kasaya, Kushinagar', text:'Bahut achha shop hai! Yahan se bangles liye the shaadi ke liye, bahut sundar the aur price bhi reasonable tha. Zaroor aana chahiye.', rating:5, color:'#C41E3A' },
+    { name:'Priya Sharma', location:'Ramkola, Kushinagar', text:'Pragya Enterprises mein cosmetics ki bahut achhi range hai. Lakme se lekar local brands tak sab milta hai. Service bhi bahut friendly hai!', rating:5, color:'#9B1B30' },
+    { name:'Rekha Singh', location:'Padrauna, Kushinagar', text:'Bridal shopping ke liye yeh best shop hai is area mein. Poora set milta hai — chudi, jewellery, makeup sab kuch ek jagah par.', rating:5, color:'#D4AF37' },
+    { name:'Meena Verma', location:'Kasaya, Kushinagar', text:'Handbags ki variety dekh ke surprised ho gayi! Itne sare designs aur itne saste price. Definitely recommend karungi apni saheliyon ko.', rating:4, color:'#6B1F8A' },
+    { name:'Kavita Patel', location:'Kaptanganj, Kushinagar', text:'Gift items lene aayi thi, bahut achhe options mile. Owner bhai ne bahut help ki selection mein. WhatsApp par bhi order le lete hain, yeh bahut convenient hai!', rating:5, color:'#1a6b3a' },
+    { name:'Anita Yadav', location:'Kasaya, UP', text:'Yahan ke garments — especially sarees — bahut premium quality ke hain lekin price affordable hai. Baar baar aana padta hai naye collection ke liye!', rating:4, color:'#C41E3A' },
+  ];
+
+  let cart = [];
+  let activeFilter = 'all';
+
+  // ── RENDER PRODUCTS ──
+  function renderProducts(filter = 'all') {
+    const grid = document.getElementById('products-grid');
+    const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+    grid.innerHTML = filtered.map(p => `
+      <div class="prod-card" data-category="${p.category}">
+        <div class="prod-img" style="background:${p.bg}">
+          <div style="position:relative;z-index:1;font-size:3.5rem">${p.emoji}</div>
+          ${p.badge ? `<span class="prod-badge ${p.badge==='New'?'new':p.badge==='Hot'?'hot':''}">${p.badge}</span>` : ''}
+          <button class="prod-wishlist" onclick="toggleWishlist(this)"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="prod-info">
+          <div class="prod-category">${p.category.charAt(0).toUpperCase()+p.category.slice(1)}</div>
+          <div class="prod-name">${p.name}</div>
+          <div class="prod-stars">${'★'.repeat(Math.floor(p.rating))}${p.rating%1?'☆':''} <span>(${p.reviews})</span></div>
+          <div class="prod-price">
+            <span class="price-current">₹${p.price}</span>
+            <span class="price-old">₹${p.oldPrice}</span>
+            <span style="font-size:10px;color:#27ae60;font-weight:600">${Math.round((1-p.price/p.oldPrice)*100)}% OFF</span>
+          </div>
+          <div class="prod-actions">
+            <button class="btn-cart" onclick="addToCart(${p.id})"><i class="fas fa-shopping-bag"></i> Add to Bag</button>
+            <a href="https://wa.me/919565865265?text=Hello!%20I%20want%20to%20enquire%20about%20${encodeURIComponent(p.name)}%20(₹${p.price})" target="_blank" class="btn-wa-sm"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function filterProducts(filter, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = filter;
+    renderProducts(filter);
+  }
+
+  // ── RENDER REVIEWS ──
+  function renderReviews() {
+    document.getElementById('reviews-grid').innerHTML = reviews.map(r => `
+      <div class="review-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div class="review-stars">${'★'.repeat(r.rating)}</div>
+          <div class="review-quote">"</div>
+        </div>
+        <div class="review-text">${r.text}</div>
+        <div class="review-author">
+          <div class="review-avatar" style="background:${r.color}">${r.name[0]}</div>
+          <div>
+            <div class="review-name">${r.name}</div>
+            <div class="review-location"><i class="fas fa-map-marker-alt" style="font-size:10px;color:var(--crimson)"></i> ${r.location}</div>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // ── CART ──
+  function addToCart(id) {
+    const p = products.find(x => x.id === id);
+    const existing = cart.find(x => x.id === id);
+    if (existing) existing.qty++;
+    else cart.push({ ...p, qty: 1 });
+    updateCartUI();
+    showToast(`✅ ${p.name} added to bag!`);
+  }
+
+  function updateCartUI() {
+    document.getElementById('cart-badge').textContent = cart.reduce((s, x) => s + x.qty, 0);
+    const total = cart.reduce((s, x) => s + x.price * x.qty, 0);
+    document.getElementById('cart-total').textContent = `₹${total}`;
+    const body = document.getElementById('cart-body');
+    if (!cart.length) {
+      body.innerHTML = `<div class="cart-empty"><div><i class="fas fa-shopping-bag"></i></div><div style="margin-top:10px;font-weight:600;color:var(--text-dark)">Your bag is empty</div><div style="font-size:12px;margin-top:4px">Add some beautiful products!</div></div>`;
+    } else {
+      body.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div class="cart-item-img">${item.emoji}</div>
+          <div class="cart-item-info">
+            <div class="cart-item-name">${item.name}</div>
+            <div style="font-size:11px;color:var(--text-light);margin-bottom:4px">Qty: ${item.qty}</div>
+            <div class="cart-item-price">₹${item.price * item.qty}</div>
+          </div>
+          <button class="cart-item-remove" onclick="removeFromCart(${item.id})"><i class="fas fa-trash"></i></button>
+        </div>
+      `).join('');
+    }
+  }
+
+  function removeFromCart(id) {
+    cart = cart.filter(x => x.id !== id);
+    updateCartUI();
+  }
+
+  function openCart() {
+    document.getElementById('cart-overlay').classList.add('active');
+    document.getElementById('cart-drawer').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeCart() {
+    document.getElementById('cart-overlay').classList.remove('active');
+    document.getElementById('cart-drawer').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  // ── SEARCH ──
+  function openSearch() {
+    document.getElementById('search-overlay').classList.add('active');
+    setTimeout(() => document.getElementById('search-input').focus(), 300);
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSearch() {
+    document.getElementById('search-overlay').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  function closeSearchOnBg(e) {
+    if (e.target === document.getElementById('search-overlay')) closeSearch();
+  }
+
+  // ── WISHLIST ──
+  function toggleWishlist(btn) {
+    btn.classList.toggle('active');
+    const icon = btn.querySelector('i');
+    if (btn.classList.contains('active')) {
+      icon.className = 'fas fa-heart';
+      showToast('❤️ Added to wishlist!');
+    } else {
+      icon.className = 'far fa-heart';
+    }
+  }
+
+  // ── MOBILE NAV ──
+  function openMobileNav() {
+    document.getElementById('mobile-nav').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMobileNav() {
+    document.getElementById('mobile-nav').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  // ── FORM ──
+  function submitForm() {
+    const name = document.getElementById('form-name').value.trim();
+    const phone = document.getElementById('form-phone').value.trim();
+    if (!name || !phone) { showToast('⚠️ Please fill Name and Phone!'); return; }
+    showToast('✅ Inquiry sent! We will contact you soon.');
+    ['form-name','form-phone','form-email','form-product','form-msg'].forEach(id => {
+      const el = document.getElementById(id);
+      el.value = '';
+    });
+  }
+
+  function sendViaWhatsApp() {
+    const name = document.getElementById('form-name').value || 'Customer';
+    const phone = document.getElementById('form-phone').value || '';
+    const product = document.getElementById('form-product').value || 'General Inquiry';
+    const msg = document.getElementById('form-msg').value || '';
+    const text = `Hello Praja Enterprises!\n\nName: ${name}\nPhone: ${phone}\nInterested in: ${product}\nMessage: ${msg}`;
+    window.open(`https://wa.me/919565865265?text=${encodeURIComponent(text)}`, '_blank');
+  }
+
+  // ── TOAST ──
+  let toastTimer;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    document.getElementById('toast-msg').textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  // ── PARTICLES ──
+  function createParticles() {
+    const container = document.getElementById('particles');
+    for (let i = 0; i < 20; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const size = Math.random() * 6 + 2;
+      p.style.cssText = `
+        width:${size}px; height:${size}px;
+        left:${Math.random()*100}%;
+        top:${Math.random()*100}%;
+        animation-delay:${Math.random()*6}s;
+        animation-duration:${4+Math.random()*4}s;
+      `;
+      container.appendChild(p);
+    }
+  }
+
+  // ── SCROLL ANIMATIONS ──
+  function initScrollAnim() {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+  }
+
+  // ── SCROLL TO TOP ──
+  window.addEventListener('scroll', () => {
+    const btn = document.getElementById('scroll-top');
+    btn.classList.toggle('visible', window.scrollY > 400);
+  });
+
+  // ── KEYBOARD ──
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeSearch(); closeCart(); closeMobileNav(); }
+  });
+
+  // ── INIT ──
+  renderProducts();
+  renderReviews();
+  createParticles();
+  initScrollAnim();
+</script>
+</body>
+</html>
